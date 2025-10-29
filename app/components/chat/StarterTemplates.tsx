@@ -1,42 +1,50 @@
 import React from 'react';
-import type { Template } from '~/types/template';
-import { STARTER_TEMPLATES } from '~/utils/constants';
-
-interface FrameworkLinkProps {
-  template: Template;
-}
-
-const FrameworkLink: React.FC<FrameworkLinkProps> = ({ template }) => (
-  <a
-    href={`/git?url=https://github.com/${template.githubRepo}.git`}
-    data-state="closed"
-    data-discover="true"
-    className="items-center justify-center"
-  >
-    <div
-      className={`inline-block ${template.icon} w-8 h-8 text-4xl transition-theme opacity-25 hover:opacity-100 hover:text-purple-500 dark:text-white dark:opacity-50 dark:hover:opacity-100 dark:hover:text-purple-400 transition-all`}
-      title={template.label}
-    />
-  </a>
-);
 
 const StarterTemplates: React.FC = () => {
-  // Debug: Log available templates and their icons
-  React.useEffect(() => {
-    console.log(
-      'Available templates:',
-      STARTER_TEMPLATES.map((t) => ({ name: t.name, icon: t.icon })),
-    );
-  }, []);
+  const robloxFeatures = [
+    { icon: '⚡', label: 'Lua Scripting', desc: 'Advanced Lua code generation' },
+    { icon: '🎯', label: 'Game Systems', desc: 'Complete gameplay mechanics' },
+    { icon: '🎨', label: 'UI Design', desc: 'Modern GUI creation' },
+    { icon: '💾', label: 'Data Storage', desc: 'DataStore integration' },
+    { icon: '🔧', label: 'Tools & Utilities', desc: 'Helper scripts & modules' },
+    { icon: '🌐', label: 'Networking', desc: 'Client-server architecture' },
+  ];
 
   return (
-    <div className="flex flex-col items-center gap-4">
-      <span className="text-sm text-gray-500">or start a blank app with your favorite stack</span>
-      <div className="flex justify-center">
-        <div className="flex w-70 flex-wrap items-center justify-center gap-4">
-          {STARTER_TEMPLATES.map((template) => (
-            <FrameworkLink key={template.name} template={template} />
-          ))}
+    <div className="flex flex-col items-center gap-6 mt-8">
+      <div className="text-center mb-2">
+        <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-6">What You Can Build</h3>
+      </div>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 w-full max-w-4xl">
+        {robloxFeatures.map((feature, index) => (
+          <div
+            key={index}
+            className="flex flex-col items-center gap-2 p-4 rounded-lg bg-gray-900/30 border border-white/5 hover:border-accent-500/30 hover:bg-gray-800/40 transition-all duration-300 group"
+          >
+            <div className="text-3xl group-hover:scale-110 transition-transform duration-300">{feature.icon}</div>
+            <div className="text-center">
+              <div className="text-xs font-semibold text-gray-200 group-hover:text-white transition-colors">
+                {feature.label}
+              </div>
+              <div className="text-xs text-gray-500 mt-1">{feature.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Quick stats */}
+      <div className="flex gap-8 mt-4 text-center">
+        <div className="flex flex-col">
+          <span className="text-2xl font-bold text-accent-400">10+</span>
+          <span className="text-xs text-gray-500">Game Types</span>
+        </div>
+        <div className="flex flex-col">
+          <span className="text-2xl font-bold text-blue-400">100%</span>
+          <span className="text-xs text-gray-500">Lua Compatible</span>
+        </div>
+        <div className="flex flex-col">
+          <span className="text-2xl font-bold text-cyan-400">∞</span>
+          <span className="text-xs text-gray-500">Possibilities</span>
         </div>
       </div>
     </div>

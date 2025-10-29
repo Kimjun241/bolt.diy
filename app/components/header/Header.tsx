@@ -15,12 +15,21 @@ export function Header() {
         'border-bolt-elements-borderColor': chat.started,
       })}
     >
-      <div className="flex items-center gap-2 z-logo text-bolt-elements-textPrimary cursor-pointer">
+      <div className="flex items-center gap-3 z-logo text-bolt-elements-textPrimary cursor-pointer">
         <div className="i-ph:sidebar-simple-duotone text-xl" />
-        <a href="/" className="text-2xl font-semibold text-accent flex items-center">
-          {/* <span className="i-bolt:logo-text?mask w-[46px] inline-block" /> */}
-          <img src="/logo-light-styled.png" alt="logo" className="w-[90px] inline-block dark:hidden" />
-          <img src="/logo-dark-styled.png" alt="logo" className="w-[90px] inline-block hidden dark:block" />
+        <a href="/" className="flex items-center gap-2">
+          {/* Roblox-themed logo */}
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 bg-gradient-to-br from-accent-600 to-blue-600 rounded-lg flex items-center justify-center shadow-lg roblox-glow">
+              <svg viewBox="0 0 24 24" className="w-6 h-6 fill-white transform -rotate-12">
+                <rect x="6" y="6" width="12" height="12" rx="1.5" />
+              </svg>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xl font-bold text-white leading-tight tracking-tight">Roblox Studio</span>
+              <span className="text-xs text-accent-400 font-semibold tracking-wider">AI ASSISTANT</span>
+            </div>
+          </div>
         </a>
       </div>
       {chat.started && ( // Display ChatDescription and HeaderActionButtons only when the chat has started.

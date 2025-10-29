@@ -104,7 +104,7 @@
   --bolt-terminal-brightWhite: #a5a5a5;
 }
 
-/* Color Tokens Dark Theme */
+/* Color Tokens Dark Theme - Roblox 2025 */
 :root,
 :root[data-theme='dark'] {
   --bolt-elements-borderColor: theme('colors.alpha.white.10');
@@ -114,6 +114,12 @@
   --bolt-elements-bg-depth-2: theme('colors.gray.900');
   --bolt-elements-bg-depth-3: theme('colors.gray.800');
   --bolt-elements-bg-depth-4: theme('colors.alpha.white.5');
+
+  /* Roblox specific gradients and effects */
+  --roblox-gradient-primary: linear-gradient(135deg, #e03131 0%, #228be6 100%);
+  --roblox-gradient-dark: linear-gradient(180deg, #0f111a 0%, #0a0c14 100%);
+  --roblox-glow-red: 0 0 20px rgba(224, 49, 49, 0.3);
+  --roblox-glow-blue: 0 0 20px rgba(34, 139, 230, 0.3);
 
   --bolt-elements-textPrimary: theme('colors.white');
   --bolt-elements-textSecondary: theme('colors.gray.400');
